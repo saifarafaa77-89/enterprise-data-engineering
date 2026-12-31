@@ -1,0 +1,31 @@
+name: Pipeline integration
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: pip install -r requirements.txt
+      - run: python -m src.generate
+      - run: python -m src.pipeline
+        env:
+          SPARK_LOCAL_IP: 127.0.0.1
+      - run: python tests/verify_pipeline.py
+        env:
+          SPARK_LOCAL_IP: 127.0.0.1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-evidence
+          path: |
+            evidence/*.csv
+            evidence/verification.json
+            data/lakehouse/run_metrics.json
