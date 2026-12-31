@@ -1,0 +1,5 @@
+region,orders,cancellation_pct,refund_pct,revenue_usd
+Midwest,24684,5.85,3.86,4261518.87
+Northeast,24512,5.81,3.97,4221504.78
+Southeast,24452,6.06,3.93,4198390.90
+West,24352,6.09,4.09,4147557.95

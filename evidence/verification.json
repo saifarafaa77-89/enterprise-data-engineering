@@ -1,0 +1,15 @@
+{
+  "verified_raw_rows": 100000,
+  "verified_silver_rows": 98000,
+  "verified_quarantine_rows": 2000,
+  "verified_daily_groups": 1460,
+  "verified_product_groups": 500,
+  "verified_revenue_cents": 1682897250,
+  "status": "PASS",
+  "sql_queries": {
+    "01_monthly_revenue.sql": 12,
+    "02_region_performance.sql": 4,
+    "03_product_ranking.sql": 500,
+    "04_quality_summary.sql": 5
+  }
+}

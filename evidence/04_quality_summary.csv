@@ -1,0 +1,6 @@
+reason,rejected_rows
+duplicate_order,1000
+invalid_customer,250
+invalid_price,250
+invalid_quantity,250
+invalid_status,250
